@@ -634,9 +634,9 @@ html[lang="en"] .section__text {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* The logo circle turns once a minute */
+  /* The logo circle makes one full turn every 20 seconds */
   .hero__logo svg > g:first-of-type {
-    animation: nayraq-wheel 60s linear infinite;
+    animation: nayraq-wheel 20s linear infinite;
   }
 
   .motion-toggle:checked ~ .container .hero__logo svg > g:first-of-type {
