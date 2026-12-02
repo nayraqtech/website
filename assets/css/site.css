@@ -246,24 +246,50 @@ a {
   flex: none;
 }
 
-.brand img {
+.brand img,
+.brand__logo svg {
+  display: block;
   height: 44px;
   width: auto;
+  overflow: visible;
+}
+
+.brand__logo {
+  display: block;
 }
 
 .brand:focus-visible {
   outline-offset: 10px;
 }
 
+/* Menu: its own row on phones, between the logo and the language link on wide screens */
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  order: 3;
+  width: 100%;
+  gap: 0 28px;
+  margin-top: -6px;
+}
+
+.site-nav a,
 .lang-link {
   display: inline-block;
-  padding: 12px 4px;
+  padding: 10px 0;
   font-weight: 500;
   font-size: 0.9375rem;
-  line-height: 20px;
+  line-height: 24px;
+}
+
+.site-nav a {
+  color: var(--cream-muted);
+}
+
+.lang-link {
   color: var(--cream);
 }
 
+.site-nav a:hover,
 .lang-link:hover {
   color: var(--gold-on-navy);
 }
@@ -284,7 +310,8 @@ html[dir="ltr"] .lang-link {
     padding-bottom: 20px;
   }
 
-  .brand img {
+  .brand img,
+  .brand__logo svg {
     height: 52px;
   }
 
@@ -292,8 +319,35 @@ html[dir="ltr"] .lang-link {
     outline-offset: 12px;
   }
 
+  .site-nav a,
   .lang-link {
     font-size: 1rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .site-header {
+    position: sticky;
+    top: 0;
+  }
+
+  .site-nav {
+    order: 0;
+    width: auto;
+    gap: 0 40px;
+    margin-top: 0;
+  }
+
+  html[dir="rtl"] .site-nav {
+    margin-right: 56px;
+  }
+
+  html[dir="ltr"] .site-nav {
+    margin-left: 56px;
+  }
+
+  main [id] {
+    scroll-margin-top: 104px;
   }
 }
 
@@ -366,19 +420,11 @@ html[lang="en"] .lead {
 .hero__text {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  justify-content: center;
   padding: 40px var(--gutter) 72px;
 }
 
-/* The logo's circle (the full drawing) turns around its own centre:
-   in nayraq-symbol-dark.svg that centre is 50% across and 53.19% down. */
-.hero__mark {
-  width: 72px;
-  height: 72px;
-  transform-origin: 50% 53.19%;
-}
-
-.hero__copy .lead {
+.hero__text .lead {
   max-width: 30rem;
   margin-top: 20px;
 }
@@ -396,17 +442,10 @@ html[lang="en"] .lead {
   }
 
   .hero__text {
-    justify-content: space-between;
-    gap: 64px;
     padding-top: 56px;
     padding-bottom: 72px;
     padding-inline-start: max(var(--gutter), calc((100vw - var(--page-max)) / 2));
     padding-inline-end: 56px;
-  }
-
-  .hero__mark {
-    width: 104px;
-    height: 104px;
   }
 }
 
@@ -592,9 +631,28 @@ html[lang="en"] .lead {
   display: none;
 }
 
-@keyframes nayraq-wheel {
+/* The header logo's circle is the first group in its SVG, drawn with
+   transform="translate(417.812 -7.455) scale(3.86364)" (Arabic file) or
+   transform="translate(-7.455 -7.455) scale(3.86364)" (English file).
+   Its centre is (603.269, 189.595) or (178.002, 189.595) in the SVG. Every frame
+   keeps that transform and adds a turn around the centre, so it turns in place. */
+@keyframes nayraq-wheel-ar {
+  from {
+    transform: translate(603.269px, 189.595px) rotate(0deg) translate(-603.269px, -189.595px) translate(417.812px, -7.455px) scale(3.86364);
+  }
+
   to {
-    transform: rotate(360deg);
+    transform: translate(603.269px, 189.595px) rotate(360deg) translate(-603.269px, -189.595px) translate(417.812px, -7.455px) scale(3.86364);
+  }
+}
+
+@keyframes nayraq-wheel-en {
+  from {
+    transform: translate(178.002px, 189.595px) rotate(0deg) translate(-178.002px, -189.595px) translate(-7.455px, -7.455px) scale(3.86364);
+  }
+
+  to {
+    transform: translate(178.002px, 189.595px) rotate(360deg) translate(-178.002px, -189.595px) translate(-7.455px, -7.455px) scale(3.86364);
   }
 }
 
@@ -620,11 +678,19 @@ html[lang="en"] .lead {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero__mark {
-    animation: nayraq-wheel 20s linear infinite;
+  html {
+    scroll-behavior: smooth;
   }
 
-  .motion-toggle:checked ~ .hero .hero__mark {
+  html[lang="ar"] .brand__logo svg > g:first-of-type {
+    animation: nayraq-wheel-ar 20s linear infinite;
+  }
+
+  html[lang="en"] .brand__logo svg > g:first-of-type {
+    animation: nayraq-wheel-en 20s linear infinite;
+  }
+
+  body:has(.motion-toggle:checked) .brand__logo svg > g:first-of-type {
     animation-play-state: paused;
   }
 
@@ -713,18 +779,11 @@ html[lang="en"] .lead {
 
 @media (forced-colors: active) {
   .brand img,
-  .hero__mark {
+  .brand__logo {
     forced-color-adjust: none;
     box-sizing: content-box;
-    background-color: var(--navy-ground);
-  }
-
-  .brand img {
     padding: 14px;
-  }
-
-  .hero__mark {
-    padding: 24px;
+    background-color: var(--navy-ground);
   }
 
   .motion-button {
