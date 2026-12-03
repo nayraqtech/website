@@ -504,8 +504,7 @@ html[lang="en"] .lead {
   background-color: var(--navy);
 }
 
-.band img,
-.band video {
+.band img {
   position: absolute;
   top: 0;
   left: 0;
@@ -656,6 +655,17 @@ html[lang="en"] .lead {
   }
 }
 
+/* Slow camera drift on the dawn photo, so the band is a moving picture */
+@keyframes nayraq-drift {
+  from {
+    transform: scale(1.04) translate(1.5%, 1%);
+  }
+
+  to {
+    transform: scale(1.16) translate(-2%, -1.5%);
+  }
+}
+
 @keyframes nayraq-reveal {
   from {
     clip-path: inset(16% 0 0 0);
@@ -667,8 +677,7 @@ html[lang="en"] .lead {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__media video,
-  .band video {
+  .hero__media video {
     display: none;
   }
 
@@ -694,9 +703,17 @@ html[lang="en"] .lead {
     animation-play-state: paused;
   }
 
-  .motion-toggle:checked ~ .hero video,
-  .motion-toggle:checked ~ .band video {
+  .motion-toggle:checked ~ .hero video {
     display: none;
+  }
+
+  .band img {
+    transform-origin: 50% 60%;
+    animation: nayraq-drift 16s ease-in-out infinite alternate;
+  }
+
+  .motion-toggle:checked ~ .band img {
+    animation-play-state: paused;
   }
 
   .motion-button {
@@ -707,7 +724,7 @@ html[lang="en"] .lead {
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background-color: rgb(17 28 69 / 0.6);
+    background-color: rgb(17 28 69 / 0.35);
     cursor: pointer;
   }
 
@@ -720,7 +737,7 @@ html[lang="en"] .lead {
   }
 
   .motion-button:hover {
-    background-color: rgb(17 28 69 / 0.85);
+    background-color: rgb(17 28 69 / 0.75);
   }
 
   .motion-toggle:focus-visible ~ .hero .motion-button {
@@ -734,15 +751,15 @@ html[lang="en"] .lead {
     content: "";
     position: absolute;
     top: 50%;
-    width: 4px;
-    height: 14px;
-    margin-top: -7px;
+    width: 3px;
+    height: 12px;
+    margin-top: -6px;
     border-radius: 1px;
-    background-color: var(--cream);
+    background-color: rgb(243 241 234 / 0.9);
   }
 
   .motion-button::before {
-    left: calc(50% - 6px);
+    left: calc(50% - 5px);
   }
 
   .motion-button::after {
